@@ -286,193 +286,141 @@ footer {text-align:center;color:#7b857d;padding:20px;font-size:12px}
 </section>
 
 <section class="panel">
-  <h2>3. Materijali i dekori</h2>
-  <p class="small">Svaka grupa materijala može imati svog proizvođača, tip ploče i dekor.</p>
+  <h2>3. Materijali, dekori i cijene</h2>
+  <p class="small">Za svaku grupu posebno biraš proizvođača, materijal, dekor i cijenu. Promjena boje automatski mijenja prikaz.</p>
 
   <div class="material-card">
     <h3>3.1 Korpus</h3>
     <div class="grid">
-      <div>
-        <label>Proizvođač korpusa</label>
+      <div><label>Proizvođač</label>
         <select id="bodyManufacturer">
-          <option>Egger</option>
-          <option>Kronospan</option>
-          <option>Kaindl</option>
-          <option>Fundermax</option>
-          <option>Drugi proizvođač</option>
+          <option>Egger</option><option>Kronospan</option><option>Kaindl</option><option>Fundermax</option><option>Drugi proizvođač</option>
         </select>
       </div>
-      <div>
-        <label>Materijal korpusa</label>
+      <div><label>Materijal</label>
         <select id="bodyMaterial">
-          <option>Iveral</option>
-          <option>MDF</option>
-          <option>Šperploča</option>
+          <option>Iveral – obična iverica</option><option>Iveral oplemenjeni</option><option>MDF</option><option>Šperploča</option>
         </select>
       </div>
-      <div>
-        <label>Boja / dekor korpusa</label>
+      <div><label>Boja / dekor</label>
         <select id="bodyDecor" class="decor-select">
-          <option value="#d6c5a5">Hrast natur</option>
-          <option value="#a9825d">Hrast tamni</option>
-          <option value="#eeeae0">Bijela</option>
-          <option value="#b8b8b2">Siva</option>
-          <option value="#292c2b">Crna</option>
-          <option value="#725342">Orah</option>
-          <option value="#d5c7b8">Bež</option>
-          <option value="custom">Vlastita boja</option>
+          <option value="#d6c5a5">Hrast natur</option><option value="#a9825d">Hrast tamni</option><option value="#eeeae0">Bijela</option><option value="#b8b8b2">Siva</option><option value="#292c2b">Crna</option><option value="#725342">Orah</option><option value="#d5c7b8">Bež</option><option value="custom">Vlastita boja</option>
         </select>
       </div>
-      <div>
-        <label>Vlastita boja korpusa</label>
-        <input id="bodyCustom" type="color" value="#c9b99d">
-      </div>
+      <div><label>Vlastita boja</label><input id="bodyCustom" type="color" value="#c9b99d"></div>
+      <div><label>Cijena korpusa – KM/m²</label><input id="priceBody" type="number" value="41.54" min="0" step="0.01"></div>
     </div>
+    <div class="color-preview" id="bodyPreview"></div>
   </div>
 
   <div class="material-card">
     <h3>3.2 Vrata i fronte</h3>
     <div class="grid">
-      <div>
-        <label>Proizvođač fronti</label>
+      <div><label>Proizvođač</label>
         <select id="doorManufacturer">
-          <option>Egger</option>
-          <option>Kronospan</option>
-          <option>Kaindl</option>
-          <option>Fundermax</option>
-          <option>Drugi proizvođač</option>
+          <option>Egger</option><option>Kronospan</option><option>Kaindl</option><option>Fundermax</option><option>Drugi proizvođač</option>
         </select>
       </div>
-      <div>
-        <label>Materijal fronti</label>
+      <div><label>Materijal</label>
         <select id="doorMaterial">
-          <option>Iveral</option>
-          <option>MDF</option>
-          <option>MDF lakirani</option>
-          <option>Furnirani MDF</option>
+          <option>Iveral – obična iverica</option><option>Iveral oplemenjeni</option><option>MDF</option><option>MDF lakirani</option><option>Furnirani MDF</option>
         </select>
       </div>
-      <div>
-        <label>Boja / dekor fronti</label>
+      <div><label>Boja / dekor</label>
         <select id="doorDecor" class="decor-select">
-          <option value="#d6c5a5">Hrast natur</option>
-          <option value="#a9825d">Hrast tamni</option>
-          <option value="#eeeae0">Bijela</option>
-          <option value="#b8b8b2">Siva</option>
-          <option value="#292c2b">Crna</option>
-          <option value="#725342">Orah</option>
-          <option value="#d5c7b8">Bež</option>
-          <option value="custom">Vlastita boja</option>
+          <option value="#d6c5a5">Hrast natur</option><option value="#a9825d">Hrast tamni</option><option value="#eeeae0">Bijela</option><option value="#b8b8b2">Siva</option><option value="#292c2b">Crna</option><option value="#725342">Orah</option><option value="#d5c7b8">Bež</option><option value="custom">Vlastita boja</option>
         </select>
       </div>
-      <div>
-        <label>Vlastita boja fronti</label>
-        <input id="doorCustom" type="color" value="#d5c7b8">
-      </div>
+      <div><label>Vlastita boja</label><input id="doorCustom" type="color" value="#d5c7b8"></div>
+      <div><label>Cijena fronti – KM/m²</label><input id="priceDoor" type="number" value="55" min="0" step="0.01"></div>
     </div>
+    <div class="color-preview" id="doorPreview"></div>
   </div>
 
   <div class="material-card">
     <h3>3.3 Fronte ladica</h3>
     <div class="grid">
-      <div>
-        <label>Proizvođač fronti ladica</label>
+      <div><label>Proizvođač</label>
         <select id="drawerManufacturer">
-          <option>Egger</option>
-          <option>Kronospan</option>
-          <option>Kaindl</option>
-          <option>Drugi proizvođač</option>
+          <option>Egger</option><option>Kronospan</option><option>Kaindl</option><option>Drugi proizvođač</option>
         </select>
       </div>
-      <div>
-        <label>Materijal fronti ladica</label>
+      <div><label>Materijal</label>
         <select id="drawerMaterial">
-          <option>Iveral</option>
-          <option>MDF</option>
-          <option>MDF lakirani</option>
+          <option>Iveral – obična iverica</option><option>Iveral oplemenjeni</option><option>MDF</option><option>MDF lakirani</option>
         </select>
       </div>
-      <div>
-        <label>Boja / dekor ladica</label>
+      <div><label>Boja / dekor</label>
         <select id="drawerDecor" class="decor-select">
-          <option value="#d6c5a5">Hrast natur</option>
-          <option value="#a9825d">Hrast tamni</option>
-          <option value="#eeeae0">Bijela</option>
-          <option value="#b8b8b2">Siva</option>
-          <option value="#292c2b">Crna</option>
-          <option value="#725342">Orah</option>
-          <option value="#d5c7b8">Bež</option>
-          <option value="custom">Vlastita boja</option>
+          <option value="#d6c5a5">Hrast natur</option><option value="#a9825d">Hrast tamni</option><option value="#eeeae0">Bijela</option><option value="#b8b8b2">Siva</option><option value="#292c2b">Crna</option><option value="#725342">Orah</option><option value="#d5c7b8">Bež</option><option value="custom">Vlastita boja</option>
         </select>
       </div>
-      <div>
-        <label>Vlastita boja ladica</label>
-        <input id="drawerCustom" type="color" value="#c9b99d">
-      </div>
+      <div><label>Vlastita boja</label><input id="drawerCustom" type="color" value="#c9b99d"></div>
+      <div><label>Cijena fronti ladica – KM/m²</label><input id="priceDrawer" type="number" value="55" min="0" step="0.01"></div>
     </div>
+    <div class="color-preview" id="drawerPreview"></div>
   </div>
 
   <div class="material-card">
     <h3>3.4 Leđa</h3>
     <div class="grid">
-      <div>
-        <label>Proizvođač leđa</label>
+      <div><label>Proizvođač</label>
         <select id="backManufacturer">
-          <option>Egger</option>
-          <option>Kronospan</option>
-          <option>Kaindl</option>
-          <option>Drugi proizvođač</option>
+          <option>Egger</option><option>Kronospan</option><option>Kaindl</option><option>Drugi proizvođač</option>
         </select>
       </div>
-      <div>
-        <label>Materijal leđa</label>
+      <div><label>Materijal</label>
         <select id="backMaterial">
-          <option>HDF</option>
-          <option>Iveral</option>
-          <option>Šperploča</option>
+          <option>HDF</option><option>Iveral – obična iverica</option><option>Šperploča</option>
         </select>
       </div>
-      <div>
-        <label>Boja leđa</label>
+      <div><label>Boja / dekor</label>
         <select id="backDecor" class="decor-select">
-          <option value="#eeeae0">Bijela</option>
-          <option value="#b8b8b2">Siva</option>
-          <option value="#d6c5a5">Hrast natur</option>
-          <option value="#292c2b">Crna</option>
-          <option value="custom">Vlastita boja</option>
+          <option value="#eeeae0">Bijela</option><option value="#b8b8b2">Siva</option><option value="#d6c5a5">Hrast natur</option><option value="#292c2b">Crna</option><option value="custom">Vlastita boja</option>
         </select>
       </div>
-      <div>
-        <label>Vlastita boja leđa</label>
-        <input id="backCustom" type="color" value="#eeeae0">
-      </div>
+      <div><label>Vlastita boja</label><input id="backCustom" type="color" value="#eeeae0"></div>
+      <div><label>Cijena leđa – KM/m²</label><input id="priceBack" type="number" value="12" min="0" step="0.01"></div>
     </div>
+    <div class="color-preview" id="backPreview"></div>
   </div>
 
   <div class="material-card">
-    <h3>3.5 Kantiranje</h3>
+    <h3>3.5 Police</h3>
     <div class="grid">
-      <div>
-        <label>Način kantiranja</label>
-        <select id="edgeMode">
-          <option value="visible">Vidljive ivice</option>
-          <option value="all">Sve četiri ivice</option>
-          <option value="none">Bez kantiranja</option>
+      <div><label>Proizvođač</label>
+        <select id="shelfManufacturer">
+          <option>Egger</option><option>Kronospan</option><option>Kaindl</option><option>Drugi proizvođač</option>
         </select>
       </div>
-      <div>
-        <label>Debljina ABS trake</label>
-        <select id="edgeThickness">
-          <option value="0.8">0,8 mm</option>
-          <option value="1">1 mm</option>
-          <option value="2">2 mm</option>
+      <div><label>Materijal</label>
+        <select id="shelfMaterial">
+          <option>Iveral – obična iverica</option><option>Iveral oplemenjeni</option><option>MDF</option><option>Šperploča</option>
         </select>
       </div>
+      <div><label>Boja / dekor</label>
+        <select id="shelfDecor" class="decor-select">
+          <option value="#d6c5a5">Hrast natur</option><option value="#a9825d">Hrast tamni</option><option value="#eeeae0">Bijela</option><option value="#b8b8b2">Siva</option><option value="#292c2b">Crna</option><option value="#725342">Orah</option><option value="custom">Vlastita boja</option>
+        </select>
+      </div>
+      <div><label>Vlastita boja</label><input id="shelfCustom" type="color" value="#d6c5a5"></div>
+      <div><label>Cijena polica – KM/m²</label><input id="priceShelf" type="number" value="41.54" min="0" step="0.01"></div>
     </div>
-    <div class="section-note">
-      Oznake kantiranja: D = jedna duga ivica; K = jedna kratka ivica;
-      2D = obje duge ivice; 2K = obje kratke ivice; 2D + 2K = sve četiri ivice.
+    <div class="color-preview" id="shelfPreview"></div>
+  </div>
+
+  <div class="material-card">
+    <h3>3.6 Kantiranje</h3>
+    <div class="grid">
+      <div><label>Način kantiranja</label>
+        <select id="edgeMode"><option value="visible">Vidljive ivice</option><option value="all">Sve četiri ivice</option><option value="none">Bez kantiranja</option></select>
+      </div>
+      <div><label>Debljina ABS trake</label>
+        <select id="edgeThickness"><option value="0.8">0,8 mm</option><option value="1">1 mm</option><option value="2">2 mm</option></select>
+      </div>
+      <div><label>Cijena ABS trake – KM/m</label><input id="priceEdge" type="number" value="1.85" min="0" step="0.01"></div>
     </div>
+    <div class="section-note">D = jedna duga ivica; K = jedna kratka; 2D = obje duge; 2K = obje kratke; 2D + 2K = sve četiri ivice.</div>
   </div>
 </section>
 
@@ -495,34 +443,9 @@ footer {text-align:center;color:#7b857d;padding:20px;font-size:12px}
 <section class="panel">
 
 <section class="panel">
-  <h2>5. UKUPNA CIJENA KOMPLETNOG MATERIJALA I KUHINJE</h2>
   <p class="small">Početne orijentacione cijene u KM. Sve cijene možeš promijeniti prema svom dobavljaču.</p>
 
   <div class="grid">
-    <div>
-      <label>Korpus – KM/m²</label>
-      <input id="priceBody" type="number" value="41.54" step="0.01">
-    </div>
-    <div>
-      <label>Vrata – KM/m²</label>
-      <input id="priceDoor" type="number" value="55" step="0.01">
-    </div>
-    <div>
-      <label>Fronte ladica – KM/m²</label>
-      <input id="priceDrawer" type="number" value="55" step="0.01">
-    </div>
-    <div>
-      <label>Leđa – KM/m²</label>
-      <input id="priceBack" type="number" value="12" step="0.01">
-    </div>
-    <div>
-      <label>Police – KM/m²</label>
-      <input id="priceShelf" type="number" value="41.54" step="0.01">
-    </div>
-    <div>
-      <label>ABS kant-traka – KM/m</label>
-      <input id="priceEdge" type="number" value="1.85" step="0.01">
-    </div>
     <div>
       <label>Radna ploča – KM/m</label>
       <input id="priceWorktop" type="number" value="50" step="0.01">
@@ -572,6 +495,7 @@ footer {text-align:center;color:#7b857d;padding:20px;font-size:12px}
   </div>
 </section>
 
+  <section class="panel">
   <h2>5. Obračun i prikaz namještaja</h2>
   <div class="actions">
     <button onclick="calculate()">Izračunaj materijal</button>
@@ -714,13 +638,15 @@ function getColor() {
 }
 
 function getMaterialInfo(group) {
-  const names = {
-    body: ['bodyManufacturer','bodyMaterial'],
-    door: ['doorManufacturer','doorMaterial'],
-    drawer: ['drawerManufacturer','drawerMaterial'],
-    back: ['backManufacturer','backMaterial']
-  };
-
+ 
+const names = {
+  body: ['bodyManufacturer','bodyMaterial'],
+  door: ['doorManufacturer','doorMaterial'],
+  drawer: ['drawerManufacturer','drawerMaterial'],
+  back: ['backManufacturer','backMaterial'],
+  shelf: ['shelfManufacturer','shelfMaterial']
+};
+ 
   const ids = names[group];
   return {
     manufacturer: $(ids[0]).value,
@@ -874,11 +800,13 @@ function calculate() {
         moduleW-2*T,100,2,'body','horizontal'
       );
 
+      
       if (shelves > 0) {
-        addPart(
-          'Polica donjeg elementa – krak ' + (runIndex+1),
-          moduleW-2*T,D-20,shelves,'body','shelf'
-        );
+       
+addPart(
+  'Polica donjeg elementa – krak ' + (runIndex+1),
+  moduleW-2*T,D-20,shelves,'shelf','shelf'
+);
       }
 
       addPart(
@@ -917,8 +845,15 @@ function calculate() {
       addPart('Gornja ploča gornjeg elementa',UW-2*T,UD,1,'body','horizontal');
 
       if (shelves > 0) {
-        addPart('Polica gornjeg elementa',UW-2*T,UD-20,shelves,'body','shelf');
-      }
+  addPart(
+    'Polica gornjeg elementa',
+    UW-2*T,
+    UD-20,
+    shelves,
+    'shelf',
+    'shelf'
+  );
+}
 
       addPart(
         'Leđa gornjeg elementa',
@@ -988,48 +923,31 @@ function updateSummary() {
   updateCostSummary();
 }
 
+
+
 function updateCostSummary() {
   const sumArea = group =>
-    cutList
-      .filter(p => p.group === group)
-      .reduce((s,p) => s + p.area, 0);
+    cutList.filter(p => p.group === group)
+      .reduce((s, p) => s + p.area, 0);
 
   const bodyArea = sumArea('body');
   const doorArea = sumArea('door');
   const drawerArea = sumArea('drawer');
   const backArea = sumArea('back');
-
-  const shelfArea = cutList
-    .filter(p => p.name.toLowerCase().includes('polica'))
-    .reduce((s,p) => s + p.area, 0);
-
-  // Police su već uključene u grupu body.
-  // Oduzimamo ih iz korpusa da se ne naplate dvaput.
-  const actualBodyArea = Math.max(0, bodyArea - shelfArea);
+  const shelfArea = sumArea('shelf');
 
   const edgeMeters = cutList.reduce(
-    (s,p) => s + p.edgeLength, 0
+    (s, p) => s + p.edgeLength, 0
   );
 
   const waste = Math.max(0, val('priceWaste')) / 100;
 
-  const bodyCost =
-    actualBodyArea * val('priceBody') * (1 + waste);
-
-  const doorCost =
-    doorArea * val('priceDoor') * (1 + waste);
-
-  const drawerCost =
-    drawerArea * val('priceDrawer') * (1 + waste);
-
-  const backCost =
-    backArea * val('priceBack') * (1 + waste);
-
-  const shelfCost =
-    shelfArea * val('priceShelf') * (1 + waste);
-
-  const edgeCost =
-    edgeMeters * val('priceEdge');
+  const bodyCost = bodyArea * val('priceBody') * (1 + waste);
+  const doorCost = doorArea * val('priceDoor') * (1 + waste);
+  const drawerCost = drawerArea * val('priceDrawer') * (1 + waste);
+  const backCost = backArea * val('priceBack') * (1 + waste);
+  const shelfCost = shelfArea * val('priceShelf') * (1 + waste);
+  const edgeCost = edgeMeters * val('priceEdge');
 
   let worktopLength = val('width') / 1000;
 
@@ -1040,28 +958,16 @@ function updateCostSummary() {
     );
   }
 
-  const worktopCost =
-    worktopLength * val('priceWorktop');
-
+  const worktopCost = worktopLength * val('priceWorktop');
   const hardwareCost = val('priceHardware');
   const extraCost = val('priceExtra');
   const laborCost = val('priceLabor');
 
-  const subtotal =
-    bodyCost +
-    doorCost +
-    drawerCost +
-    backCost +
-    shelfCost +
-    edgeCost +
-    worktopCost +
-    hardwareCost +
-    extraCost +
-    laborCost;
+  const subtotal = bodyCost + doorCost + drawerCost +
+    backCost + shelfCost + edgeCost + worktopCost +
+    hardwareCost + extraCost + laborCost;
 
-  const margin =
-    subtotal * val('priceMargin') / 100;
-
+  const margin = subtotal * val('priceMargin') / 100;
   const total = subtotal + margin;
 
   const rows = [
@@ -1070,18 +976,18 @@ function updateCostSummary() {
     ['Fronte ladica', drawerCost],
     ['Leđa', backCost],
     ['Police', shelfCost],
-    ['ABS kant-traka (' + edgeMeters.toFixed(2) + ' m)', edgeCost],
-    ['Radna ploča (' + worktopLength.toFixed(2) + ' m)', worktopCost],
+    ['ABS kant-traka', edgeCost],
+    ['Radna ploča', worktopCost],
     ['Okov i ručkice', hardwareCost],
     ['Ostali materijal', extraCost],
     ['Rad i montaža', laborCost],
     ['Međuzbir', subtotal],
-    ['Marža (' + val('priceMargin') + '%)', margin],
+    ['Marža', margin],
     ['UKUPNO ZA KUPCA', total]
   ];
 
-  $('priceRows').innerHTML = rows.map((r,i) => `
-    <tr ${i === rows.length-1
+  $('priceRows').innerHTML = rows.map((r, i) => `
+    <tr ${i === rows.length - 1
       ? 'style="font-weight:bold;background:#edf3ed;font-size:16px"'
       : ''}>
       <td>${r[0]}</td>
@@ -1580,6 +1486,51 @@ $('projectDate').value=new Date().toISOString().slice(0,10);
 
 refreshProjects();
 calculate();
+  
+function refreshMaterialPreviews() {
+  ['body','door','drawer','back','shelf'].forEach(group => {
+    const preview = $(group+'Preview');
+    if (preview) preview.style.background = getGroupColor(group);
+  });
+
+  if (cutList.length) {
+    drawAll();
+  }
+}
+
+function refreshPrices() {
+  if (cutList.length) {
+    updateSummary();
+  }
+}
+
+['body','door','drawer','back','shelf'].forEach(group => {
+  const decor = $(group+'Decor');
+  const custom = $(group+'Custom');
+
+  if (decor) {
+    decor.addEventListener('change',refreshMaterialPreviews);
+  }
+  if (custom) {
+    custom.addEventListener('input',() => {
+      if (decor.value === 'custom') refreshMaterialPreviews();
+    });
+  }
+});
+
+[
+  'priceBody','priceDoor','priceDrawer','priceBack',
+  'priceShelf','priceEdge','priceWorktop','priceHardware',
+  'priceExtra','priceLabor','priceWaste','priceMargin'
+].forEach(id => {
+  const field = $(id);
+  if (field) {
+    field.addEventListener('input',refreshPrices);
+    field.addEventListener('change',refreshPrices);
+  }
+});
+
+refreshMaterialPreviews();
 </script>
 
 </body>
