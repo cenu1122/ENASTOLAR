@@ -493,6 +493,85 @@ footer {text-align:center;color:#7b857d;padding:20px;font-size:12px}
 </section>
 
 <section class="panel">
+
+<section class="panel">
+  <h2>5. UKUPNA CIJENA KOMPLETNOG MATERIJALA I KUHINJE</h2>
+  <p class="small">Početne orijentacione cijene u KM. Sve cijene možeš promijeniti prema svom dobavljaču.</p>
+
+  <div class="grid">
+    <div>
+      <label>Korpus – KM/m²</label>
+      <input id="priceBody" type="number" value="41.54" step="0.01">
+    </div>
+    <div>
+      <label>Vrata – KM/m²</label>
+      <input id="priceDoor" type="number" value="55" step="0.01">
+    </div>
+    <div>
+      <label>Fronte ladica – KM/m²</label>
+      <input id="priceDrawer" type="number" value="55" step="0.01">
+    </div>
+    <div>
+      <label>Leđa – KM/m²</label>
+      <input id="priceBack" type="number" value="12" step="0.01">
+    </div>
+    <div>
+      <label>Police – KM/m²</label>
+      <input id="priceShelf" type="number" value="41.54" step="0.01">
+    </div>
+    <div>
+      <label>ABS kant-traka – KM/m</label>
+      <input id="priceEdge" type="number" value="1.85" step="0.01">
+    </div>
+    <div>
+      <label>Radna ploča – KM/m</label>
+      <input id="priceWorktop" type="number" value="50" step="0.01">
+    </div>
+    <div>
+      <label>Okov, šarke i ručkice – KM</label>
+      <input id="priceHardware" type="number" value="350" step="0.01">
+    </div>
+    <div>
+      <label>Ostali materijal – KM</label>
+      <input id="priceExtra" type="number" value="50" step="0.01">
+    </div>
+    <div>
+      <label>Rad i montaža – KM</label>
+      <input id="priceLabor" type="number" value="500" step="0.01">
+    </div>
+    <div>
+      <label>Otpad materijala (%)</label>
+      <input id="priceWaste" type="number" value="12" step="0.1">
+    </div>
+    <div>
+      <label>Marža (%)</label>
+      <input id="priceMargin" type="number" value="0" step="0.1">
+    </div>
+  </div>
+
+  <div class="section-note">
+    Cijena korpusa i fronti računa se prema površini krojne liste.
+    Otpad se dodaje na pločasti materijal. Radna ploča se obračunava po dužini krakova.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Stavka</th><th>Iznos</th></tr>
+      </thead>
+      <tbody id="priceRows">
+        <tr><td>Izračunaj materijal za prikaz cijene</td><td>0,00 KM</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:18px">UKUPNA CIJENA KOMPLETNE KUHINJE</h3>
+  <div class="stat">
+    <strong id="grandTotal" style="font-size:30px;color:#557b62">0,00 KM</strong>
+    <span class="small">Ukupno za kupca, sa uračunatom maržom.</span>
+  </div>
+</section>
+
   <h2>5. Obračun i prikaz namještaja</h2>
   <div class="actions">
     <button onclick="calculate()">Izračunaj materijal</button>
@@ -526,6 +605,10 @@ footer {text-align:center;color:#7b857d;padding:20px;font-size:12px}
     <div class="stat">Površina ploča<strong id="totalArea">0 m²</strong></div>
     <div class="stat">Kant traka<strong id="totalEdge">0 m</strong></div>
     <div class="stat">Broj fronti<strong id="totalFronts">0</strong></div>
+    <div class="stat">
+  Ukupna cijena kuhinje
+  <strong id="totalPrice">0,00 KM</strong>
+</div>
   </div>
 </section>
 
@@ -883,6 +966,14 @@ function renderTables() {
     : '<tr><td colspan="7">Nema fronti.</td></tr>';
 }
 
+
+function formatKM(value) {
+  return new Intl.NumberFormat('bs-BA', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(value) + ' KM';
+}
+
 function updateSummary() {
   const parts = cutList.reduce((s,p)=>s+p.qty,0);
   const area = cutList.reduce((s,p)=>s+p.area,0);
@@ -893,6 +984,113 @@ function updateSummary() {
   $('totalArea').textContent = area.toFixed(2)+' m²';
   $('totalEdge').textContent = edge.toFixed(2)+' m';
   $('totalFronts').textContent = fronts;
+
+  updateCostSummary();
+}
+
+function updateCostSummary() {
+  const sumArea = group =>
+    cutList
+      .filter(p => p.group === group)
+      .reduce((s,p) => s + p.area, 0);
+
+  const bodyArea = sumArea('body');
+  const doorArea = sumArea('door');
+  const drawerArea = sumArea('drawer');
+  const backArea = sumArea('back');
+
+  const shelfArea = cutList
+    .filter(p => p.name.toLowerCase().includes('polica'))
+    .reduce((s,p) => s + p.area, 0);
+
+  // Police su već uključene u grupu body.
+  // Oduzimamo ih iz korpusa da se ne naplate dvaput.
+  const actualBodyArea = Math.max(0, bodyArea - shelfArea);
+
+  const edgeMeters = cutList.reduce(
+    (s,p) => s + p.edgeLength, 0
+  );
+
+  const waste = Math.max(0, val('priceWaste')) / 100;
+
+  const bodyCost =
+    actualBodyArea * val('priceBody') * (1 + waste);
+
+  const doorCost =
+    doorArea * val('priceDoor') * (1 + waste);
+
+  const drawerCost =
+    drawerArea * val('priceDrawer') * (1 + waste);
+
+  const backCost =
+    backArea * val('priceBack') * (1 + waste);
+
+  const shelfCost =
+    shelfArea * val('priceShelf') * (1 + waste);
+
+  const edgeCost =
+    edgeMeters * val('priceEdge');
+
+  let worktopLength = val('width') / 1000;
+
+  if ($('layout').value === 'L') {
+    worktopLength = Math.max(
+      0,
+      (val('width') + val('width2') - val('depth')) / 1000
+    );
+  }
+
+  const worktopCost =
+    worktopLength * val('priceWorktop');
+
+  const hardwareCost = val('priceHardware');
+  const extraCost = val('priceExtra');
+  const laborCost = val('priceLabor');
+
+  const subtotal =
+    bodyCost +
+    doorCost +
+    drawerCost +
+    backCost +
+    shelfCost +
+    edgeCost +
+    worktopCost +
+    hardwareCost +
+    extraCost +
+    laborCost;
+
+  const margin =
+    subtotal * val('priceMargin') / 100;
+
+  const total = subtotal + margin;
+
+  const rows = [
+    ['Korpus', bodyCost],
+    ['Vrata i fronte', doorCost],
+    ['Fronte ladica', drawerCost],
+    ['Leđa', backCost],
+    ['Police', shelfCost],
+    ['ABS kant-traka (' + edgeMeters.toFixed(2) + ' m)', edgeCost],
+    ['Radna ploča (' + worktopLength.toFixed(2) + ' m)', worktopCost],
+    ['Okov i ručkice', hardwareCost],
+    ['Ostali materijal', extraCost],
+    ['Rad i montaža', laborCost],
+    ['Međuzbir', subtotal],
+    ['Marža (' + val('priceMargin') + '%)', margin],
+    ['UKUPNO ZA KUPCA', total]
+  ];
+
+  $('priceRows').innerHTML = rows.map((r,i) => `
+    <tr ${i === rows.length-1
+      ? 'style="font-weight:bold;background:#edf3ed;font-size:16px"'
+      : ''}>
+      <td>${r[0]}</td>
+      <td>${formatKM(r[1])}</td>
+    </tr>
+  `).join('');
+
+  $('grandTotal').textContent = formatKM(total);
+  $('totalPrice').textContent = formatKM(total);
 }
 
 function drawAll() {
@@ -1007,94 +1205,218 @@ function drawPlan() {
   $('planSvg').innerHTML=s;
 }
 
+
 function draw3D() {
-  const W=val('width');
-  const H=val('height');
-  const D=val('depth');
-  const N=Math.max(1,Math.floor(val('modules')));
-  const color=getColor();
-  const doorColor=getGroupColor('door');
+  const W = val('width');
+  const W2 = val('width2');
+  const H = val('height');
+  const D = val('depth');
+  const N = Math.max(1, Math.floor(val('modules')));
+  const N2 = Math.max(1, Math.floor(val('modules2')));
+  const layout = $('layout').value;
 
-  const scale=Math.min(620/W,180/H,260/D);
-  const w=W*scale;
-  const h=H*scale;
-  const d=D*scale*.55;
-  const x=100,y=140;
+  const frontColor = getGroupColor('door');
+  const bodyColor = getGroupColor('body');
+  const drawerColor = getGroupColor('drawer');
 
-  let s=`
-    <polygon points="${x},${y} ${x+d},${y-d*.55}
-      ${x+w+d},${y-d*.55} ${x+w},${y}"
-      fill="#d9ded9" stroke="#35423a" stroke-width="2"/>
+  let s = `
+  <svg viewBox="0 0 1000 650">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f9f8f3"/>
+        <stop offset="1" stop-color="#e6e4dc"/>
+      </linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d5c9b8"/>
+        <stop offset="1" stop-color="#b9aa97"/>
+      </linearGradient>
+    </defs>
 
-    <polygon points="${x+w},${y} ${x+w+d},${y-d*.55}
-      ${x+w+d},${y+h-d*.55} ${x+w},${y+h}"
-      fill="#aeb9b0" stroke="#35423a" stroke-width="2"/>
+    <rect width="1000" height="650" fill="url(#wall)"/>
+    <polygon points="0,440 1000,440 1000,650 0,650"
+      fill="url(#floor)"/>
 
-    <rect x="${x}" y="${y}" width="${w}" height="${h}"
-      fill="${color}" stroke="#35423a" stroke-width="3"/>
+    <text x="35" y="35" font-size="20" font-weight="bold"
+      fill="#29382f">ENA STOLAR – KOMPLETNA KUHINJA</text>
   `;
 
-  for(let i=1;i<N;i++) {
-    const px=x+i*w/N;
-    s+=`<line x1="${px}" y1="${y}" x2="${px}" y2="${y+h}"
-      stroke="#35423a" stroke-width="2"/>`;
-  }
+  const x = 120;
+  const y = 300;
+  const mainW = 570;
+  const baseH = 150;
+  const upperH = 105;
+  const upperY = 90;
+  const moduleW = mainW / N;
 
-  // Prednje fronte i ručkice.
-  const doors=val('doors');
-  if(doors>0) {
-    const dw=w/doors;
+  // Zidna i radna površina iza kuhinje.
+  s += `
+    <rect x="100" y="65" width="790" height="380"
+      fill="#e8e5dc" stroke="#b9b6ac"/>
+  `;
 
-    for(let i=0;i<doors;i++) {
-      s+=`
-        <rect x="${x+i*dw+2}" y="${y+3}" width="${dw-4}"
-          height="${h-6}" fill="${doorColor}" fill-opacity=".78"
-          stroke="#35423a" stroke-width="1"/>
+  // Gornji elementi – cijeli glavni niz.
+  if ($('upper').checked) {
+    const upperModuleW = mainW / Math.max(1,Math.floor(val('upperModules')));
 
-        <rect x="${x+(i+1)*dw-10}" y="${y+h*.42}"
-          width="4" height="${h*.16}" rx="2" fill="#454b48"/>
+    for (let i=0; i<Math.max(1,Math.floor(val('upperModules'))); i++) {
+      const ux = x + i * upperModuleW;
+
+      s += `
+        <rect x="${ux}" y="${upperY}"
+          width="${upperModuleW-3}" height="${upperH}"
+          fill="${frontColor}" stroke="#3c4940" stroke-width="2"/>
+        <line x1="${ux+upperModuleW/2}" y1="${upperY+4}"
+          x2="${ux+upperModuleW/2}" y2="${upperY+upperH-4}"
+          stroke="#59675e" stroke-width="2"/>
+        <rect x="${ux+upperModuleW-15}" y="${upperY+42}"
+          width="5" height="22" rx="2" fill="#3c4540"/>
       `;
     }
   }
 
-  // Radna ploča.
-  s+=`
-    <polygon points="${x-4},${y} ${x+d},${y-d*.55}
-      ${x+w+d},${y-d*.55} ${x+w+4},${y}"
-      fill="#777d78" stroke="#35423a" stroke-width="2"/>
-  `;
+  // Donji korpusi i fronte.
+  for (let i=0; i<N; i++) {
+    const bx = x + i * moduleW;
 
-  s+=`<text x="${x}" y="${y+h+45}" font-size="15">
-    3D prikaz • ${W} × ${H} × ${D} mm
-  </text>`;
+    s += `
+      <rect x="${bx}" y="${y}"
+        width="${moduleW-2}" height="${baseH}"
+        fill="${bodyColor}" stroke="#344238" stroke-width="2"/>
 
-  if($('upper').checked) {
-    const uh=val('upperHeight')*scale;
-    const uy=y-uh-35;
-
-    s+=`
-      <rect x="${x}" y="${uy}" width="${w}" height="${uh}"
-        fill="${color}" stroke="#35423a" stroke-width="2"/>
+      <rect x="${bx+3}" y="${y+3}"
+        width="${moduleW-8}" height="${baseH-6}"
+        fill="${frontColor}" stroke="#68736b"/>
     `;
 
-    const un=Math.max(1,Math.floor(val('upperModules')));
-    for(let i=1;i<un;i++) {
-      const px=x+i*w/un;
-      s+=`<line x1="${px}" y1="${uy}" x2="${px}" y2="${uy+uh}"
-        stroke="#35423a" stroke-width="2"/>`;
-    }
-
-    for(let i=0;i<un;i++) {
-      const px=x+(i+1)*w/un-10;
-      s+=`<rect x="${px}" y="${uy+uh*.4}" width="4"
-        height="${uh*.18}" rx="2" fill="#454b48"/>`;
+    if (i === 1 && val('drawers') > 0) {
+      s += `
+        <line x1="${bx+5}" y1="${y+baseH/3}"
+          x2="${bx+moduleW-7}" y2="${y+baseH/3}"
+          stroke="#58645c" stroke-width="2"/>
+        <line x1="${bx+5}" y1="${y+2*baseH/3}"
+          x2="${bx+moduleW-7}" y2="${y+2*baseH/3}"
+          stroke="#58645c" stroke-width="2"/>
+        <rect x="${bx+moduleW/2-12}" y="${y+baseH/6}"
+          width="24" height="4" rx="2" fill="#303b34"/>
+        <rect x="${bx+moduleW/2-12}" y="${y+baseH/2}"
+          width="24" height="4" rx="2" fill="#303b34"/>
+        <rect x="${bx+moduleW/2-12}" y="${y+5*baseH/6}"
+          width="24" height="4" rx="2" fill="#303b34"/>
+      `;
+    } else {
+      s += `
+        <rect x="${bx+moduleW-17}" y="${y+baseH/2-11}"
+          width="5" height="22" rx="2" fill="#303b34"/>
+      `;
     }
   }
 
-  $('threeSvg').innerHTML=s;
+  // Radna ploča glavnog kraka.
+  s += `
+    <polygon points="${x-8},${y} ${x+mainW},${y}
+      ${x+mainW+20},${y-18} ${x+12},${y-18}"
+      fill="#77766e" stroke="#353d38" stroke-width="2"/>
+  `;
+
+  // L krak – donji elementi, radna ploča i fronte.
+  if (layout === 'L') {
+    const startX = x + mainW - 10;
+    const startY = y;
+    const armW = 155;
+    const armH = 125;
+    const returnModules = Math.max(1,N2);
+    const cell = armH / returnModules;
+
+    s += `
+      <polygon points="${startX},${startY}
+        ${startX+armW},${startY+armH}
+        ${startX+armW},${startY+armH+baseH}
+        ${startX},${startY+baseH}"
+        fill="${bodyColor}" stroke="#344238" stroke-width="2"/>
+    `;
+
+    for (let i=0; i<returnModules; i++) {
+      const yy = startY + i*cell;
+
+      s += `
+        <polygon points="${startX},${yy}
+          ${startX+cell},${yy+cell}
+          ${startX+cell},${yy+cell+baseH}
+          ${startX},${yy+baseH}"
+          fill="${frontColor}" stroke="#344238" stroke-width="2"/>
+
+        <circle cx="${startX+cell*.52}"
+          cy="${yy+baseH*.5}" r="4" fill="#303b34"/>
+      `;
+    }
+
+    s += `
+      <polygon points="${startX-8},${startY}
+        ${startX+armW+8},${startY+armH}
+        ${startX+armW+8},${startY+armH+14}
+        ${startX-8},${startY+14}"
+        fill="#77766e" stroke="#353d38" stroke-width="2"/>
+    `;
+  }
+
+  // Uređaji na radnoj površini.
+  if ($('sink').checked) {
+    s += `
+      <ellipse cx="${x+moduleW*1.4}" cy="${y-9}"
+        rx="35" ry="10" fill="#b9c5c8" stroke="#414e50" stroke-width="2"/>
+      <path d="M ${x+moduleW*1.4} ${y-18}
+        q 0 -20 18 -20" fill="none" stroke="#414e50" stroke-width="4"/>
+    `;
+  }
+
+  if ($('oven').checked) {
+    s += `
+      <rect x="${x+moduleW*2+8}" y="${y+18}"
+        width="${moduleW-20}" height="${baseH-36}"
+        fill="#343c40" stroke="#aab1b3" stroke-width="3"/>
+      <rect x="${x+moduleW*2+15}" y="${y+50}"
+        width="${moduleW-34}" height="65"
+        fill="#9daeb3" stroke="#20292d"/>
+    `;
+  }
+
+  if ($('hood').checked && $('upper').checked) {
+    s += `
+      <rect x="${x+moduleW*2}" y="${upperY+upperH}"
+        width="${moduleW}" height="17"
+        fill="#aeb9bc" stroke="#3d484b"/>
+    `;
+  }
+
+  if ($('fridge').checked) {
+    s += `
+      <rect x="735" y="155" width="95" height="245"
+        rx="4" fill="#c5ced0" stroke="#4a5558" stroke-width="3"/>
+      <line x1="735" y1="270" x2="830" y2="270"
+        stroke="#596568" stroke-width="3"/>
+      <rect x="814" y="190" width="4" height="45"
+        fill="#4a5558"/>
+    `;
+  }
+
+  s += `
+    <text x="500" y="565" text-anchor="middle"
+      font-size="19" font-weight="bold" fill="#29382f">
+      ${layout === 'L' ? 'L KUHINJA – GORNJI I DONJI ELEMENTI' :
+      'RAVNA KUHINJA – GORNJI I DONJI ELEMENTI'}
+    </text>
+    <text x="500" y="590" text-anchor="middle"
+      font-size="14" fill="#46564b">
+      Glavni krak: ${W} mm
+      ${layout === 'L' ? ' • Povratni krak: '+W2+' mm' : ''}
+    </text>
+  </svg>
+  `;
+
+  $('threeSvg').innerHTML = s;
 }
 
-function exportCSV() {
+  function exportCSV() {
   if(!cutList.length) {
     alert('Prvo izračunaj materijal.');
     return;
