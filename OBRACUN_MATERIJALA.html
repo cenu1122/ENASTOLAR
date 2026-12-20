@@ -1,218 +1,662 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ENA STOLAR – Obračun materijala i 3D prikaz</title>
+<title>ENA STOLAR – Obračun materijala</title>
 <style>
-:root{--dark:#1d2b24;--green:#315342;--gold:#c99c5b;--bg:#f3f1eb;--card:#fff;--line:#deded5;--muted:#68736b;--red:#a64d3d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font:15px/1.5 Arial,sans-serif}
-header{background:var(--dark);color:#fff;padding:22px 18px}header .inner,main{max-width:1200px;margin:auto}header h1{margin:0;font-size:clamp(23px,4vw,34px)}header p{margin:5px 0 0;color:#d7dfd8}
-main{padding:22px 16px 60px}.notice{background:#fff7e9;border:1px solid #e8d2a9;border-radius:12px;padding:13px 16px;margin-bottom:18px;color:#624d2e}
+:root {
+ --dark:#1d2b24; --green:#315342; --gold:#c99c5b;
+ --bg:#f3f1eb; --card:#fff; --line:#deded5;
+ --muted:#68736b; --red:#a64d3d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dark);font:15px/1.5 Arial,sans-serif}
+header{background:var(--dark);color:white;padding:22px 18px}
+header .inner,main{max-width:1300px;margin:auto}
+header h1{margin:0;font-size:30px}
+header p{margin:5px 0;color:#d7dfd8}
+main{padding:22px 16px 60px}
+.notice{background:#fff7e9;border:1px solid #e8d2a9;border-radius:12px;padding:13px;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 20px #1d2b240a;margin-bottom:16px}
-h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:18px 0 9px}
-label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
-input,select{width:100%;padding:10px 11px;border:1px solid #cfd5ce;border-radius:8px;font:inherit;background:#fff;color:var(--dark)}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:16px;box-shadow:0 5px 20px #1d2b240a}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:16px;margin:18px 0 9px}
+label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}
+input,select{width:100%;padding:10px;border:1px solid #cfd5ce;border-radius:8px;font:inherit;background:white;color:var(--dark)}
 input:focus,select:focus{outline:2px solid #c99c5b66;border-color:var(--gold)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.small{font-size:12px;color:var(--muted)}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-button,.btn{border:0;border-radius:9px;padding:11px 14px;background:var(--green);color:#fff;font-weight:700;cursor:pointer;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.small{font-size:12px;color:var(--muted)}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:9px;padding:11px 14px;background:var(--green);color:white;font-weight:bold;cursor:pointer;font:inherit}
 button.secondary{background:#e9eee9;color:var(--dark);border:1px solid var(--line)}
-button.danger{background:#f8e9e6;color:var(--red);border:1px solid #edc9c1}
-button:hover{filter:brightness(.96)}
+button.danger{background:#f8e9e6;color:var(--red)}
 .module{border:1px solid var(--line);border-radius:10px;padding:11px;margin:10px 0;background:#fcfcfa}
-.module-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
-.module-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.module-head{display:flex;justify-content:space-between;align-items:center}
 .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{background:#e9eee9;color:var(--dark)}.tabs button.active{background:var(--green);color:#fff}
+.tabs button{background:#e9eee9;color:var(--dark)}
+.tabs button.active{background:var(--green);color:white}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#f3f6f2;border-radius:10px;padding:12px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.stat{background:#f3f6f2;border-radius:10px;padding:12px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
 .visual{background:#f8f8f5;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden}
 svg{display:block;width:100%;height:auto;min-height:170px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:#c9b18b}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f1f4f0;font-size:12px}
 .table-wrap{overflow-x:auto}
-.badge{display:inline-block;background:#edf2ed;color:var(--green);padding:3px 7px;border-radius:20px;font-size:11px}
+.badge{display:inline-block;background:#edf2ed;color:var(--green);padding:3px 8px;border-radius:20px;font-size:11px}
 .output-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.hidden{display:none}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:520px){main{padding:13px 10px}.panel{padding:13px}.row,.row3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.module-grid{grid-template-columns:1fr 1fr}th,td{padding:7px 5px}}
-@media print{header,.controls,.notice,.buttons,.tabs{display:none!important}body{background:white}.grid{display:block}.panel{box-shadow:none;break-inside:avoid}.visual{background:white}}
+.hidden{display:none!important}
+.color-preview{height:28px;border-radius:7px;border:1px solid #aaa;margin-top:6px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){
+ main{padding:12px 9px}.panel{padding:12px}
+ .row,.row3{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media print{
+ header,.controls,.notice,.buttons,.tabs{display:none!important}
+ .grid{display:block}.panel{box-shadow:none}
+}
 </style>
 </head>
 <body>
-<header><div class="inner"><h1>ENA STOLAR – Obračun materijala</h1><p>Dimenzionisanje elemenata, kantiranje, krojna lista i skica namještaja</p></div></header>
+
+<header>
+ <div class="inner">
+  <h1>ENA STOLAR – Obračun materijala</h1>
+  <p>Dimenzionisanje, izbor dekora, kantiranje, krojna lista i 3D skica</p>
+ </div>
+</header>
+
 <main>
-<div class="notice"><b>Važno:</b> Ovo je početni obračunski alat. Dimenzije su orijentacione i računaju se prema zadanim pravilima i debljinama materijala. Prije rezanja obavezno provjeriti konstrukciju, okove, zazore, smjer dekora, leđa, spojeve i stvarne mjere na objektu.</div>
+<div class="notice">
+ <b>Važno:</b> Obračun je orijentacioni. Prije rezanja provjeriti stvarne mjere, okove, spojeve, zazore, smjer dekora i konstrukciju.
+</div>
+
 <div class="grid">
 <div class="controls">
- <section class="panel">
-  <h2>1. Vrsta projekta</h2>
-  <label for="projectType">Šta obračunavamo?</label>
-  <select id="projectType"><option value="kitchen">Kuhinju</option><option value="wardrobe">Ormar</option><option value="dresser">Komodu / TV element</option><option value="custom">Element po mjeri</option></select>
-  <div id="kitchenControls">
-   <label for="layout">Oblik kuhinje</label><select id="layout"><option value="straight">Ravna kuhinja</option><option value="corner">Kutna (L) kuhinja</option></select>
-   <div class="row"><div><label>Dužina zida A (mm)</label><input id="wallA" type="number" min="300" value="3000"></div><div id="wallBWrap"><label>Dužina zida B (mm)</label><input id="wallB" type="number" min="300" value="1800"></div></div>
-   <div class="row"><div><label>Visina donjih elemenata (mm)</label><input id="baseH" type="number" value="720"></div><div><label>Dubina donjih (mm)</label><input id="baseD" type="number" value="560"></div></div>
-   <div class="row"><div><label>Visina gornjih elemenata (mm)</label><input id="upperH" type="number" value="720"></div><div><label>Dubina gornjih (mm)</label><input id="upperD" type="number" value="320"></div></div>
-   <div class="row"><div><label>Visina sokla (mm)</label><input id="plinth" type="number" value="100"></div><div><label>Radna ploča debljina (mm)</label><input id="worktop" type="number" value="38"></div></div>
-   <label>Širine donjih modula (mm, zarezom)</label><input id="baseWidths" value="600,600,600,600,600">
-   <div class="small">Zbir širina treba odgovarati dužini zida. Za kutnu kuhinju, širine modula predstavljaju niz na zidu A; povratni niz se unosi posebno.</div>
-   <div id="cornerWidthsWrap"><label>Širine modula na zidu B (mm, zarezom)</label><input id="returnWidths" value="600,600,600"></div>
-   <label>Širine gornjih modula (mm, zarezom)</label><input id="upperWidths" value="600,600,600,600,600">
-  </div>
-  <div id="furnitureControls" class="hidden">
-   <div class="row"><div><label>Širina (mm)</label><input id="fWidth" type="number" value="1200"></div><div><label>Visina (mm)</label><input id="fHeight" type="number" value="2100"></div></div>
-   <div class="row"><div><label>Dubina (mm)</label><input id="fDepth" type="number" value="600"></div><div><label>Broj polica</label><input id="shelves" type="number" min="0" value="4"></div></div>
-   <div class="row"><div><label>Broj vrata</label><input id="doors" type="number" min="0" value="2"></div><div><label>Broj ladica</label><input id="drawers" type="number" min="0" value="0"></div></div>
-  </div>
- </section>
- <section class="panel">
-  <h2>2. Materijal i konstrukcija</h2>
-  <div class="row"><div><label>Korpus (mm)</label><select id="board"><option value="18">Iverica 18</option><option value="16">Iverica 16</option><option value="19">MDF 19</option><option value="25">Iverica 25</option></select></div><div><label>Leđa (mm)</label><select id="back"><option value="3">HDF 3</option><option value="4">HDF 4</option><option value="8">HDF 8</option></select></div></div>
-  <div class="row"><div><label>Frontovi (mm)</label><select id="front"><option value="18">MDF / iverica 18</option><option value="19">MDF 19</option><option value="22">MDF 22</option></select></div><div><label>Kant traka (mm)</label><select id="edge"><option value="2">2 mm</option><option value="1">1 mm</option><option value="0.8">0,8 mm</option></select></div></div>
-  <div class="row"><div><label>Zazor vrata (mm)</label><input id="gap" type="number" value="2" min="0"></div><div><label>Otpad / rezerva (%)</label><input id="waste" type="number" value="10" min="0"></div></div>
-  <label>Način kantiranja</label><select id="edgingMode"><option value="visible">Vidljive ivice (standardno)</option><option value="all">Sve ivice dijelova</option></select>
-  <div class="small">Standardni obračun: kantiraju se prednje vidljive ivice stranica, gornje/donje ploče i sve četiri ivice frontova. Izbor „sve ivice“ računa puni obim svakog komada.</div>
-  <div class="buttons"><button id="calculate">Izračunaj materijal</button><button class="secondary" id="reset">Vrati početne vrijednosti</button></div>
- </section>
+
+<section class="panel">
+<h2>1. Vrsta projekta</h2>
+<label>Šta obračunavamo?</label>
+<select id="projectType">
+ <option value="kitchen">Kuhinja</option>
+ <option value="wardrobe">Ormar</option>
+ <option value="dresser">Komoda / TV element</option>
+ <option value="custom">Element po mjeri</option>
+</select>
+
+<div id="kitchenControls">
+ <label>Oblik kuhinje</label>
+ <select id="layout">
+  <option value="straight">Ravna kuhinja</option>
+  <option value="corner">Kutna (L) kuhinja</option>
+ </select>
+
+ <div class="row">
+  <div><label>Dužina zida A (mm)</label><input id="wallA" type="number" value="3000"></div>
+  <div id="wallBWrap"><label>Dužina zida B (mm)</label><input id="wallB" type="number" value="1800"></div>
+ </div>
+ <div class="row">
+  <div><label>Visina donjih (mm)</label><input id="baseH" type="number" value="720"></div>
+  <div><label>Dubina donjih (mm)</label><input id="baseD" type="number" value="560"></div>
+ </div>
+ <div class="row">
+  <div><label>Visina gornjih (mm)</label><input id="upperH" type="number" value="720"></div>
+  <div><label>Dubina gornjih (mm)</label><input id="upperD" type="number" value="320"></div>
+ </div>
+ <div class="row">
+  <div><label>Visina sokla (mm)</label><input id="plinth" type="number" value="100"></div>
+  <div><label>Radna ploča (mm)</label><input id="worktop" type="number" value="38"></div>
+ </div>
+ <label>Širine donjih modula zida A (mm)</label>
+ <input id="baseWidths" value="600,600,600,600,600">
+ <div id="cornerWidthsWrap">
+  <label>Širine donjih modula zida B (mm)</label>
+  <input id="returnWidths" value="600,600,600">
+ </div>
+ <label>Širine gornjih modula (mm)</label>
+ <input id="upperWidths" value="600,600,600,600,600">
+
+ <h3>Dodatni elementi kuhinje</h3>
+ <label><input type="checkbox" id="sink" style="width:auto"> Sudoper</label>
+ <label><input type="checkbox" id="oven" style="width:auto"> Pećnica</label>
+ <label><input type="checkbox" id="fridge" style="width:auto"> Frižider</label>
+ <label><input type="checkbox" id="hood" style="width:auto"> Napa</label>
 </div>
+
+<div id="furnitureControls" class="hidden">
+ <div class="row">
+  <div><label>Širina (mm)</label><input id="fWidth" type="number" value="1200"></div>
+  <div><label>Visina (mm)</label><input id="fHeight" type="number" value="2100"></div>
+ </div>
+ <div class="row">
+  <div><label>Dubina (mm)</label><input id="fDepth" type="number" value="600"></div>
+  <div><label>Broj polica</label><input id="shelves" type="number" min="0" value="4"></div>
+ </div>
+ <div class="row">
+  <div><label>Broj vrata</label><input id="doors" type="number" min="0" value="2"></div>
+  <div><label>Broj ladica</label><input id="drawers" type="number" min="0" value="0"></div>
+ </div>
+</div>
+</section>
+
+<section class="panel">
+<h2>2. Materijal i boja</h2>
+
+<div class="row">
+ <div>
+  <label>Proizvođač</label>
+  <select id="materialBrand">
+   <option>Egger</option>
+   <option>Kronospan</option>
+   <option>Kaindl</option>
+   <option>Univer</option>
+   <option>MDF</option>
+   <option>Šperploča</option>
+  </select>
+ </div>
+ <div>
+  <label>Debljina korpusa</label>
+  <select id="board">
+   <option value="18">18 mm</option>
+   <option value="16">16 mm</option>
+   <option value="19">19 mm</option>
+   <option value="25">25 mm</option>
+  </select>
+ </div>
+</div>
+
+<label>Boja / dekor frontova i vidljivih dijelova</label>
+<select id="decorColor">
+ <option value="#c9a477">Hrast Sonoma</option>
+ <option value="#b68b60">Hrast natur</option>
+ <option value="#684832">Tamni orah</option>
+ <option value="#f1eee6">Bijela</option>
+ <option value="#b9b1a3">Kašmir</option>
+ <option value="#777a72">Siva</option>
+ <option value="#343638">Antracit</option>
+ <option value="#263b31">Tamno zelena</option>
+ <option value="#171717">Crna</option>
+ <option value="#d9c7a7">Pijesak</option>
+</select>
+<div id="decorPreview" class="color-preview"></div>
+
+<div class="row">
+ <div>
+  <label>Boja korpusa</label>
+  <select id="bodyColor">
+   <option value="#e8e3d9">Svijetla</option>
+   <option value="#c9a477">Hrast</option>
+   <option value="#777a72">Siva</option>
+   <option value="#343638">Antracit</option>
+   <option value="#ffffff">Bijela</option>
+   <option value="#684832">Tamni orah</option>
+  </select>
+  <div id="bodyPreview" class="color-preview"></div>
+ </div>
+ <div>
+  <label>Boja radne ploče</label>
+  <select id="worktopColor">
+   <option value="#a9b8aa">Svijetli kamen</option>
+   <option value="#d4c3a5">Hrast</option>
+   <option value="#555555">Tamni kamen</option>
+   <option value="#f0eee8">Bijeli mramor</option>
+   <option value="#292929">Crna</option>
+  </select>
+  <div id="worktopPreview" class="color-preview"></div>
+ </div>
+</div>
+
+<div class="row">
+ <div><label>Leđa</label>
+  <select id="back">
+   <option value="3">HDF 3 mm</option>
+   <option value="4">HDF 4 mm</option>
+   <option value="8">HDF 8 mm</option>
+  </select>
+ </div>
+ <div><label>Debljina fronta</label>
+  <select id="front">
+   <option value="18">18 mm</option>
+   <option value="19">19 mm</option>
+   <option value="22">22 mm</option>
+  </select>
+ </div>
+</div>
+
+<div class="row">
+ <div><label>Kant traka</label>
+  <select id="edge">
+   <option value="2">2 mm</option>
+   <option value="1">1 mm</option>
+   <option value="0.8">0,8 mm</option>
+  </select>
+ </div>
+ <div><label>Zazor vrata (mm)</label>
+  <input id="gap" type="number" value="2" min="0">
+ </div>
+</div>
+
+<div class="row">
+ <div><label>Otpad / rezerva (%)</label><input id="waste" type="number" value="10"></div>
+ <div><label>Kantiranje</label>
+  <select id="edgingMode">
+   <option value="visible">Vidljive ivice</option>
+   <option value="all">Sve ivice</option>
+  </select>
+ </div>
+</div>
+
+<div class="small">
+ Oznake: D = duža ivica, K = kraća ivica, 2D = obje duže ivice, 2K = obje kraće ivice.
+</div>
+
+<div class="buttons">
+ <button id="calculate">Izračunaj materijal</button>
+ <button class="secondary" id="reset">Resetuj</button>
+</div>
+</section>
+</div>
+
 <div>
- <section class="panel">
-  <div class="output-title"><h2>3. Prikaz projekta</h2><span class="badge" id="projectBadge">Kuhinjski elementi</span></div>
-  <div class="tabs"><button class="active" data-view="front">Prednji prikaz</button><button data-view="plan">Pogled odozgo</button><button data-view="iso">3D skica</button></div>
-  <div class="visual"><svg id="drawing" viewBox="0 0 900 360" role="img" aria-label="Skica namještaja"></svg></div>
-  <div class="legend"><span><i class="dot"></i>Korpus</span><span><i class="dot" style="background:#e7d6b8"></i>Frontovi</span><span><i class="dot" style="background:#a9b8aa"></i>Radna ploča</span></div>
- </section>
- <section class="panel">
-  <h2>4. Sažetak obračuna</h2>
-  <div class="stats">
-   <div class="stat"><b id="partCount">0</b><span>Komada za krojenje</span></div>
-   <div class="stat"><b id="edgeTotal">0 m</b><span>Kant traka ukupno</span></div>
-   <div class="stat"><b id="areaTotal">0 m²</b><span>Površina pločastog materijala</span></div>
-  </div>
-  <div class="table-wrap"><table><thead><tr><th>Materijal</th><th>Količina</th><th>Napomena</th></tr></thead><tbody id="summary"></tbody></table></div>
- </section>
- <section class="panel">
-  <div class="output-title"><h2>5. Krojna lista – dimenzije dijelova</h2><button class="secondary" id="csv">Preuzmi CSV</button></div>
-  <div class="table-wrap"><table><thead><tr><th>#</th><th>Naziv dijela</th><th>Dimenzija (mm)</th><th>Kol.</th><th>Kantiranje</th><th>Materijal</th></tr></thead><tbody id="cutlist"></tbody></table></div>
-  <p class="small">Dimenzije su prikazane kao širina × visina/dužina. Krojna lista ne uključuje automatski sve posebne izreze za sudoper, ploču za kuhanje, frižider, napu, nogice, okove i spojne elemente.</p>
- </section>
+<section class="panel">
+ <div class="output-title">
+  <h2>3. Prikaz projekta</h2>
+  <span class="badge" id="projectBadge">Kuhinja</span>
+ </div>
+ <div class="tabs">
+  <button class="active" data-view="front">Prednji prikaz</button>
+  <button data-view="plan">Pogled odozgo</button>
+  <button data-view="iso">3D skica</button>
+ </div>
+ <div class="visual">
+  <svg id="drawing" viewBox="0 0 900 360"></svg>
+ </div>
+ <p class="small">Prikaz je shematski i služi za orijentaciju, nije izvedbeni 3D nacrt.</p>
+</section>
+
+<section class="panel">
+ <h2>4. Sažetak obračuna</h2>
+ <div class="stats">
+  <div class="stat"><b id="partCount">0</b><span>Komada za krojenje</span></div>
+  <div class="stat"><b id="edgeTotal">0 m</b><span>Kant traka ukupno</span></div>
+  <div class="stat"><b id="areaTotal">0 m²</b><span>Površina materijala</span></div>
+ </div>
+ <div class="table-wrap">
+  <table>
+   <thead><tr><th>Materijal</th><th>Količina</th><th>Napomena</th></tr></thead>
+   <tbody id="summary"></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="output-title">
+  <h2>5. Krojna lista</h2>
+  <button class="secondary" id="csv">Preuzmi CSV</button>
+ </div>
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>#</th><th>Naziv dijela</th><th>Dimenzije</th>
+     <th>Kol.</th><th>Oznaka kantiranja</th>
+     <th>Kantiranje m/kom</th><th>Materijal</th>
+    </tr>
+   </thead>
+   <tbody id="cutlist"></tbody>
+  </table>
+ </div>
+</section>
 </div>
 </div>
 </main>
+
 <script>
 const $=id=>document.getElementById(id);
 let parts=[],view='front',lastProject=null;
+
 const n=id=>Math.max(0,Number($(id).value)||0);
 const mm=v=>Math.round(v);
-const fmt=v=>Number(v).toLocaleString('bs-BA',{maximumFractionDigits:1});
-function widths(id){return $(id).value.split(',').map(x=>Math.max(0,Math.round(Number(x.trim())))).filter(x=>x>0)}
-function add(name,w,h,qty,material,edges,group='Korpus'){if(w<=0||h<=0||qty<=0)return;parts.push({name,w:mm(w),h:mm(h),qty:mm(qty),material,edges,group,area:w*h*qty/1e6,edgeLen:edges*qty/1000})}
-function edgeFor(w,h,kind){return $('edgingMode').value==='all'?2*(w+h):(kind==='front'?2*(w+h):h)}
+const fmt=v=>Number(v).toLocaleString('bs-BA',{maximumFractionDigits:2});
+
+function widths(id){
+ return $(id).value.split(',')
+ .map(x=>Math.max(0,Math.round(Number(x.trim()))))
+ .filter(x=>x>0);
+}
+
+function materialName(thickness){
+ return $('materialBrand').value+' '+thickness+' mm';
+}
+
+/* Obračun kantiranja */
+function edgeFor(w,h,kind){
+ const mode=$('edgingMode').value;
+ let length=0,mark='';
+
+ if(mode==='all'){
+  return {length:2*(w+h),mark:'2D + 2K'};
+ }
+
+ if(kind==='front'){
+  return {length:2*(w+h),mark:'2D + 2K'};
+ }
+
+ if(kind==='side'){
+  return {length:h,mark:'D'};
+ }
+
+ if(kind==='horizontal'){
+  return {length:w,mark:'D'};
+ }
+
+ if(kind==='back'){
+  return {length:0,mark:''};
+ }
+
+ return {length:0,mark:''};
+}
+
+function add(name,w,h,qty,material,edge,group='Korpus'){
+ if(w<=0||h<=0||qty<=0)return;
+ const e=typeof edge==='object'?edge:{length:Number(edge)||0,mark:''};
+
+ parts.push({
+  name,w:mm(w),h:mm(h),qty:mm(qty),material,group,
+  edgeMark:e.mark,
+  edges:e.length,
+  area:w*h*qty/1000000,
+  edgeLen:e.length*qty/1000
+ });
+}
+
 function addCabinet(label,width,height,depth,opts={}){
  const t=n('board'),bk=n('back'),fh=n('front'),g=n('gap');
- const sideH=height, sideD=depth;
- add(label+' – bočna stranica',sideD,sideH,2,'Ploča '+t+' mm',edgeFor(sideD,sideH,'side'));
- add(label+' – dno',width-2*t,sideD,1,'Ploča '+t+' mm',edgeFor(width-2*t,sideD,'horizontal'));
- if(opts.top!==false)add(label+' – gornja ploča',width-2*t,sideD,1,'Ploča '+t+' mm',edgeFor(width-2*t,sideD,'horizontal'));
+
+ add(label+' – bočna stranica',depth,height,2,materialName(t),edgeFor(depth,height,'side'));
+ add(label+' – dno',width-2*t,depth,1,materialName(t),edgeFor(width-2*t,depth,'horizontal'));
+ if(opts.top!==false)
+  add(label+' – gornja ploča',width-2*t,depth,1,materialName(t),edgeFor(width-2*t,depth,'horizontal'));
+
  const shelfCount=opts.shelves??0;
- if(shelfCount)add(label+' – polica',width-2*t,depth-20,shelfCount,'Ploča '+t+' mm',edgeFor(width-2*t,depth-20,'horizontal'));
- add(label+' – leđa',width-2*t,height-2*t,1,'HDF '+bk+' mm',0);
+ if(shelfCount)
+  add(label+' – polica',width-2*t,depth-20,shelfCount,materialName(t),edgeFor(width-2*t,depth-20,'horizontal'));
+
+ add(label+' – leđa',width-2*t,height-2*t,1,'HDF '+bk+' mm',edgeFor(width-2*t,height-2*t,'back'));
+
  const doorCount=opts.doors??1;
- if(doorCount>0){const dw=(width-g*(doorCount+1))/doorCount,dh=height-4;add(label+' – front',dw,dh,doorCount,'Front '+fh+' mm',2*(dw+dh),'Frontovi')}
+ if(doorCount>0){
+  const dw=(width-g*(doorCount+1))/doorCount;
+  const dh=height-4;
+  add(label+' – vrata',dw,dh,doorCount,'Front '+fh+' mm',edgeFor(dw,dh,'front'),'Vrata');
+ }
 }
+
 function calcKitchen(){
- const t=n('board'),baseH=n('baseH'),baseD=n('baseD'),upperH=n('upperH'),upperD=n('upperD'),pl=n('plinth');
- const a=widths('baseWidths'),b=$('layout').value==='corner'?widths('returnWidths'):[];
+ const t=n('board');
+ const baseH=n('baseH'),baseD=n('baseD');
+ const upperH=n('upperH'),upperD=n('upperD'),pl=n('plinth');
+ const a=widths('baseWidths');
+ const b=$('layout').value==='corner'?widths('returnWidths'):[];
  const upper=widths('upperWidths');
- const totalA=a.reduce((x,y)=>x+y,0),totalB=b.reduce((x,y)=>x+y,0);
+
+ const totalA=a.reduce((x,y)=>x+y,0);
+ const totalB=b.reduce((x,y)=>x+y,0);
+
  if(!a.length)throw Error('Unesi širine donjih modula.');
- if(totalA>n('wallA')+2)throw Error('Zbir širina donjih modula na zidu A veći je od dužine zida A.');
- if(b.length&&totalB>n('wallB')+2)throw Error('Zbir širina povratnih modula veći je od dužine zida B.');
+ if(totalA>n('wallA')+2)throw Error('Zbir modula zida A veći je od dužine zida A.');
+ if(b.length&&totalB>n('wallB')+2)throw Error('Zbir modula zida B veći je od dužine zida B.');
+
  a.forEach((w,i)=>addCabinet('Donji modul A'+(i+1),w,baseH,baseD,{doors:Math.max(1,Math.round(w/600)),shelves:1}));
  b.forEach((w,i)=>addCabinet('Donji modul B'+(i+1),w,baseH,baseD,{doors:Math.max(1,Math.round(w/600)),shelves:1}));
  upper.forEach((w,i)=>addCabinet('Gornji modul '+(i+1),w,upperH,upperD,{doors:Math.max(1,Math.round(w/600)),shelves:1}));
- const runs=$('layout').value==='corner'?2:1;
- add('Sokl / maska',totalA,pl,1,'Ploča '+t+' mm',0);
- if(runs===2)add('Sokl povratnog niza',totalB,pl,1,'Ploča '+t+' mm',0);
- add('Radna ploča – zid A',totalA+25,baseD+30,1,'Radna ploča '+n('worktop')+' mm',0,'Radna ploča');
- if(runs===2)add('Radna ploča – zid B',totalB+25,baseD+30,1,'Radna ploča '+n('worktop')+' mm',0,'Radna ploča');
+
+ add('Sokl / maska',totalA,pl,1,materialName(t),edgeFor(totalA,pl,'horizontal'));
+ if(b.length)add('Sokl povratnog niza',totalB,pl,1,materialName(t),edgeFor(totalB,pl,'horizontal'));
+
+ add('Radna ploča – zid A',totalA+25,baseD+30,1,'Radna ploča '+n('worktop')+' mm',{length:0,mark:''},'Radna ploča');
+ if(b.length)add('Radna ploča – zid B',totalB+25,baseD+30,1,'Radna ploča '+n('worktop')+' mm',{length:0,mark:''},'Radna ploča');
+
+ if($('sink').checked)add('Pozicija sudopera – predviđena',600,baseD,1,'Izrez / provjera na licu mjesta',{length:0,mark:''},'Dodatno');
+ if($('oven').checked)add('Modul za pećnicu – predviđen',600,baseH,1,'Provjera dimenzija uređaja',{length:0,mark:''},'Dodatno');
+ if($('fridge').checked)add('Modul za frižider – predviđen',600,upperH+baseH,1,'Provjera dimenzija uređaja',{length:0,mark:''},'Dodatno');
+ if($('hood').checked)add('Modul za napu – predviđen',600,upperH,1,'Provjera dimenzija uređaja',{length:0,mark:''},'Dodatno');
+
  lastProject={type:'kitchen',a,b,upper,baseH,baseD,upperH,upperD,pl};
 }
+
 function calcFurniture(){
- const type=$('projectType').value,w=n('fWidth'),h=n('fHeight'),d=n('fDepth'),s=n('shelves'),doors=n('doors'),drawers=n('drawers');
- if(!w||!h||!d)throw Error('Unesi širinu, visinu i dubinu namještaja.');
- add('Bočna stranica',d,h,2,'Ploča '+n('board')+' mm',d);
- add('Gornja ploča',w-2*n('board'),d,1,'Ploča '+n('board')+' mm',d);
- add('Donja ploča',w-2*n('board'),d,1,'Ploča '+n('board')+' mm',d);
- if(s)add('Police',w-2*n('board'),d-20,s,'Ploča '+n('board')+' mm',d-20);
- add('Leđa',w-2*n('board'),h-2*n('board'),1,'HDF '+n('back')+' mm',0);
- if(doors){let dw=(w-n('gap')*(doors+1))/doors,dh=h-4;add('Vrata',dw,dh,doors,'Front '+n('front')+' mm',2*(dw+dh),'Frontovi')}
- if(drawers){for(let i=0;i<drawers;i++){add('Front ladice '+(i+1),w-2*n('gap'),Math.max(120,(h*.55)/drawers),1,'Front '+n('front')+' mm',2*((w-2*n('gap'))+Math.max(120,(h*.55)/drawers)),'Frontovi')}}
- lastProject={type,w,h,d};
+ const w=n('fWidth'),h=n('fHeight'),d=n('fDepth');
+ const s=n('shelves'),doors=n('doors'),drawers=n('drawers');
+ const t=n('board'),g=n('gap'),fh=n('front');
+
+ if(!w||!h||!d)throw Error('Unesi dimenzije namještaja.');
+
+ add('Bočna stranica',d,h,2,materialName(t),edgeFor(d,h,'side'));
+ add('Gornja ploča',w-2*t,d,1,materialName(t),edgeFor(w-2*t,d,'horizontal'));
+ add('Donja ploča',w-2*t,d,1,materialName(t),edgeFor(w-2*t,d,'horizontal'));
+
+ if(s)add('Police',w-2*t,d-20,s,materialName(t),edgeFor(w-2*t,d-20,'horizontal'));
+
+ add('Leđa',w-2*t,h-2*t,1,'HDF '+n('back')+' mm',edgeFor(w-2*t,h-2*t,'back'));
+
+ if(doors>0){
+  const dw=(w-g*(doors+1))/doors;
+  const dh=h-4;
+  add('Vrata',dw,dh,doors,'Front '+fh+' mm',edgeFor(dw,dh,'front'),'Vrata');
+ }
+
+ if(drawers>0){
+  const frontH=Math.max(120,(h*.55)/drawers);
+  for(let i=0;i<drawers;i++){
+   add('Front ladice '+(i+1),w-2*g,frontH,1,'Front '+fh+' mm',edgeFor(w-2*g,frontH,'front'),'Front ladica');
+  }
+ }
+
+ lastProject={type:'furniture',w,h,d};
 }
+
 function calculate(){
  try{
-  parts=[];if($('projectType').value==='kitchen')calcKitchen();else calcFurniture();
-  render();$('projectBadge').textContent=$('projectType').selectedOptions[0].text;
+  parts=[];
+  if($('projectType').value==='kitchen')calcKitchen();
+  else calcFurniture();
+  render();
+  $('projectBadge').textContent=$('projectType').selectedOptions[0].text;
  }catch(e){alert(e.message)}
 }
+
 function render(){
  const waste=1+n('waste')/100;
- const count=parts.reduce((s,p)=>s+p.qty,0),edge=parts.reduce((s,p)=>s+p.edgeLen,0),area=parts.reduce((s,p)=>s+p.area,0);
- $('partCount').textContent=count;$('edgeTotal').textContent=fmt(edge*waste)+' m';$('areaTotal').textContent=fmt(area*waste)+' m²';
- const grouped={};parts.forEach(p=>{grouped[p.material]=(grouped[p.material]||{qty:0,area:0});grouped[p.material].qty+=p.qty;grouped[p.material].area+=p.area});
- $('summary').innerHTML=Object.entries(grouped).map(([k,v])=>`<tr><td>${k}</td><td>${v.qty} kom</td><td>${fmt(v.area*waste)} m² s rezervom</td></tr>`).join('')+`<tr><td>Kant traka ${n('edge')} mm</td><td>${fmt(edge*waste)} m</td><td>Uključena rezerva ${n('waste')}%</td></tr>`;
- $('cutlist').innerHTML=parts.map((p,i)=>`<tr><td>${i+1}</td><td>${p.name}</td><td>${p.w} × ${p.h}</td><td>${p.qty}</td><td>${fmt(p.edges/1000)} m / komad</td><td>${p.material}</td></tr>`).join('');
+ const count=parts.reduce((s,p)=>s+p.qty,0);
+ const edge=parts.reduce((s,p)=>s+p.edgeLen,0);
+ const area=parts.reduce((s,p)=>s+p.area,0);
+
+ $('partCount').textContent=count;
+ $('edgeTotal').textContent=fmt(edge*waste)+' m';
+ $('areaTotal').textContent=fmt(area*waste)+' m²';
+
+ const grouped={};
+ parts.forEach(p=>{
+  grouped[p.material]=grouped[p.material]||{qty:0,area:0};
+  grouped[p.material].qty+=p.qty;
+  grouped[p.material].area+=p.area;
+ });
+
+ $('summary').innerHTML=Object.entries(grouped).map(([k,v])=>
+  `<tr><td>${k}</td><td>${v.qty} kom</td><td>${fmt(v.area*waste)} m² s rezervom</td></tr>`
+ ).join('')+
+ `<tr><td>Kant traka ${n('edge')} mm</td><td>${fmt(edge*waste)} m</td><td>Rezerva ${n('waste')}%</td></tr>`;
+
+ $('cutlist').innerHTML=parts.map((p,i)=>`
+ <tr>
+  <td>${i+1}</td><td>${p.name}</td><td>${p.w} × ${p.h}</td>
+  <td>${p.qty}</td><td>${p.edgeMark||'Bez kantiranja'}</td>
+  <td>${fmt(p.edges/1000)} m</td><td>${p.material}</td>
+ </tr>`).join('');
+
  draw();
 }
+
+/* Boje */
+function decor(){return $('decorColor').value}
+function bodyColor(){return $('bodyColor').value}
+function topColor(){return $('worktopColor').value}
+
+function updateColorPreviews(){
+ $('decorPreview').style.background=decor();
+ $('bodyPreview').style.background=bodyColor();
+ $('worktopPreview').style.background=topColor();
+ draw();
+}
+
+/* Crtanje */
 function draw(){
- const svg=$('drawing');if(!lastProject){svg.innerHTML='';return}
+ const svg=$('drawing');
+ if(!lastProject){svg.innerHTML='';return}
  if(lastProject.type!=='kitchen'){drawFurniture(svg);return}
- const p=lastProject,corner=p.b.length>0;
- if(view==='plan'){drawPlan(svg,p);return}if(view==='iso'){drawIso(svg,p);return}
- const total=p.a.reduce((x,y)=>x+y,0),scale=760/Math.max(total,1),start=70,baseY=270;
- let x=start,shapes='';
- p.a.forEach((w,i)=>{let ww=w*scale;shapes+=`<rect x="${x}" y="${baseY-p.baseH*.24}" width="${ww}" height="${p.baseH*.24}" fill="#c9b18b" stroke="#6f604c"/><rect x="${x+3}" y="${baseY-p.baseH*.24+3}" width="${ww-6}" height="${p.baseH*.24-6}" fill="#e7d6b8" stroke="#9a896f"/>`;x+=ww});
- let ux=start,uw=p.upper.reduce((s,v)=>s+v,0),us=760/Math.max(uw,1);
- p.upper.forEach(w=>{let ww=w*us;shapes+=`<rect x="${ux}" y="65" width="${ww}" height="105" fill="#d8c7a8" stroke="#776b59"/><line x1="${ux+ww/2}" y1="65" x2="${ux+ww/2}" y2="170" stroke="#9b8a70"/>`;ux+=ww});
- shapes+=`<rect x="${start-4}" y="${baseY-p.baseH*.24-9}" width="${Math.min(760,total*scale+8)}" height="10" fill="#a9b8aa" stroke="#718073"/><text x="450" y="25" text-anchor="middle" fill="#314338" font-size="15">PREDNJI PRIKAZ – DONJI I GORNJI ELEMENTI</text><text x="450" y="330" text-anchor="middle" fill="#68736b" font-size="13">Shematski prikaz, nije izvedbeni nacrt</text>`;
- if(corner)shapes+=`<text x="75" y="300" fill="#68736b" font-size="12">Zid A: ${total} mm • Povratni zid B: ${p.b.reduce((s,v)=>s+v,0)} mm</text>`;
+ if(view==='plan'){drawPlan(svg,lastProject);return}
+ if(view==='iso'){drawIso(svg,lastProject);return}
+
+ const p=lastProject;
+ const total=p.a.reduce((x,y)=>x+y,0);
+ const scale=760/Math.max(total,1);
+ let x=70,shapes='',baseY=270;
+
+ p.a.forEach(w=>{
+  let ww=w*scale;
+  shapes+=`<rect x="${x}" y="185" width="${ww}" height="85" fill="${bodyColor()}" stroke="#6f604c"/>`;
+  shapes+=`<rect x="${x+3}" y="188" width="${Math.max(0,ww-6)}" height="79" fill="${decor()}" stroke="#9a896f"/>`;
+  x+=ww;
+ });
+
+ let ux=70;
+ const us=760/Math.max(p.upper.reduce((s,v)=>s+v,0),1);
+ p.upper.forEach(w=>{
+  let ww=w*us;
+  shapes+=`<rect x="${ux}" y="65" width="${ww}" height="105" fill="${decor()}" stroke="#776b59"/>`;
+  shapes+=`<line x1="${ux+ww/2}" y1="65" x2="${ux+ww/2}" y2="170" stroke="#555"/>`;
+  ux+=ww;
+ });
+
+ shapes+=`<rect x="66" y="176" width="${Math.min(768,total*scale+8)}" height="10" fill="${topColor()}" stroke="#718073"/>`;
+ shapes+=`<text x="450" y="25" text-anchor="middle" fill="#314338" font-size="15">PREDNJI PRIKAZ KUHINJE</text>`;
+ shapes+=`<text x="450" y="330" text-anchor="middle" fill="#68736b" font-size="13">${total} mm • ${$('materialBrand').value} • ${$('decorColor').selectedOptions[0].text}</text>`;
  svg.innerHTML=shapes;
 }
+
 function drawPlan(svg,p){
- const a=p.a.reduce((s,v)=>s+v,0),b=p.b.reduce((s,v)=>s+v,0),scale=700/Math.max(a,b,1);
- let s=`<text x="40" y="28" fill="#314338" font-size="15">POGLED ODOZGO – TLOCRT</text><rect x="70" y="65" width="${a*scale}" height="100" fill="#d8c7a8" stroke="#6f604c" stroke-width="2"/>`;
- if(p.b.length)s+=`<rect x="${70}" y="${165-4}" width="100" height="${b*scale}" fill="#d8c7a8" stroke="#6f604c" stroke-width="2"/>`;
- s+=`<text x="75" y="190" fill="#68736b" font-size="13">Zid A: ${a} mm</text>`;if(b)s+=`<text x="190" y="190" fill="#68736b" font-size="13">Povrat: ${b} mm</text>`;
- s+=`<text x="450" y="300" text-anchor="middle" fill="#68736b" font-size="13">${p.b.length?'Kutna L kuhinja – shematski raspored':'Ravna kuhinja – shematski raspored'}</text>`;svg.innerHTML=s;
-}
-function drawIso(svg,p){
- const a=p.a.reduce((s,v)=>s+v,0),b=p.b.reduce((s,v)=>s+v,0);
- let s=`<text x="40" y="28" fill="#314338" font-size="15">POJEDNOSTAVLJENA 3D SKICA</text>`;
- s+=`<polygon points="150,130 610,130 690,80 230,80" fill="#a9b8aa" stroke="#68796d"/><polygon points="150,130 610,130 610,270 150,270" fill="#c9b18b" stroke="#776b59"/><polygon points="610,130 690,80 690,220 610,270" fill="#aa9879" stroke="#776b59"/>`;
- for(let i=1;i<5;i++){let x=150+i*92;s+=`<line x1="${x}" y1="130" x2="${x}" y2="270" stroke="#8d7d65"/>`}
- s+=`<text x="450" y="320" text-anchor="middle" fill="#68736b" font-size="13">${p.b.length?'Kutna kuhinja – konceptualni 3D prikaz':'Ravna kuhinja – konceptualni 3D prikaz'} • ${a} mm${b?' + '+b+' mm':''}</text>`;
+ const a=p.a.reduce((s,v)=>s+v,0);
+ const b=p.b.reduce((s,v)=>s+v,0);
+ const scale=650/Math.max(a,b,1);
+ let s=`<text x="40" y="28" fill="#314338" font-size="15">POGLED ODOZGO – TLOCRT</text>`;
+ s+=`<rect x="70" y="65" width="${a*scale}" height="100" fill="${decor()}" stroke="#6f604c" stroke-width="2"/>`;
+ if(b)s+=`<rect x="70" y="165" width="100" height="${b*scale}" fill="${decor()}" stroke="#6f604c" stroke-width="2"/>`;
+ s+=`<text x="75" y="300" fill="#68736b" font-size="13">Zid A: ${a} mm ${b?' • Povrat: '+b+' mm':''}</text>`;
  svg.innerHTML=s;
 }
-function drawFurniture(svg){
- const w=lastProject.w,h=lastProject.h,doors=n('doors'),scale=Math.min(700/w,220/h),ww=w*scale,hh=h*scale,x=(900-ww)/2,y=65;
- let s=`<text x="450" y="28" text-anchor="middle" fill="#314338" font-size="15">PREDNJI PRIKAZ NAMJEŠTAJA</text><rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="#d8c7a8" stroke="#776b59" stroke-width="3"/>`;
- for(let i=1;i<doors;i++)s+=`<line x1="${x+ww*i/doors}" y1="${y}" x2="${x+ww*i/doors}" y2="${y+hh}" stroke="#776b59"/>`;
- for(let i=1;i<=n('shelves');i++){let yy=y+hh*i/(n('shelves')+1);s+=`<line x1="${x+5}" y1="${yy}" x2="${x+ww-5}" y2="${yy}" stroke="#8e806a"/>`}
- s+=`<text x="450" y="330" text-anchor="middle" fill="#68736b" font-size="13">${w} × ${h} × ${lastProject.d} mm</text>`;svg.innerHTML=s;
+
+function drawIso(svg,p){
+ let s=`<text x="40" y="28" fill="#314338" font-size="15">POJEDNOSTAVLJENA 3D SKICA</text>`;
+ s+=`<polygon points="150,130 610,130 690,80 230,80" fill="${topColor()}" stroke="#68796d"/>`;
+ s+=`<polygon points="150,130 610,130 610,270 150,270" fill="${decor()}" stroke="#776b59"/>`;
+ s+=`<polygon points="610,130 690,80 690,220 610,270" fill="${bodyColor()}" stroke="#776b59"/>`;
+ for(let i=1;i<5;i++){
+  let x=150+i*92;
+  s+=`<line x1="${x}" y1="130" x2="${x}" y2="270" stroke="#8d7d65"/>`;
+ }
+ s+=`<text x="450" y="320" text-anchor="middle" fill="#68736b" font-size="13">3D konceptualni prikaz kuhinje</text>`;
+ svg.innerHTML=s;
 }
+
+function drawFurniture(svg){
+ const p=lastProject;
+ const scale=Math.min(700/p.w,220/p.h);
+ const ww=p.w*scale,hh=p.h*scale;
+ const x=(900-ww)/2,y=65;
+ let s=`<text x="450" y="28" text-anchor="middle" fill="#314338" font-size="15">PREDNJI PRIKAZ NAMJEŠTAJA</text>`;
+ s+=`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${decor()}" stroke="#776b59" stroke-width="3"/>`;
+ const doors=n('doors');
+ for(let i=1;i<doors;i++){
+  s+=`<line x1="${x+ww*i/doors}" y1="${y}" x2="${x+ww*i/doors}" y2="${y+hh}" stroke="#776b59"/>`;
+ }
+ const shelves=n('shelves');
+ for(let i=1;i<=shelves;i++){
+  let yy=y+hh*i/(shelves+1);
+  s+=`<line x1="${x+5}" y1="${yy}" x2="${x+ww-5}" y2="${yy}" stroke="${bodyColor()}" stroke-width="4"/>`;
+ }
+ s+=`<text x="450" y="330" text-anchor="middle" fill="#68736b" font-size="13">${p.w} × ${p.h} × ${p.d} mm</text>`;
+ svg.innerHTML=s;
+}
+
+/* Događaji */
 $('calculate').addEventListener('click',calculate);
-$('projectType').addEventListener('change',()=>{let k=$('projectType').value==='kitchen';$('kitchenControls').classList.toggle('hidden',!k);$('furnitureControls').classList.toggle('hidden',k);calculate()});
-$('layout').addEventListener('change',()=>{$('cornerWidthsWrap').classList.toggle('hidden',$('layout').value!=='corner');$('wallBWrap').classList.toggle('hidden',$('layout').value!=='corner');calculate()});
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');view=b.dataset.view;draw()}));
+
+$('projectType').addEventListener('change',()=>{
+ const kitchen=$('projectType').value==='kitchen';
+ $('kitchenControls').classList.toggle('hidden',!kitchen);
+ $('furnitureControls').classList.toggle('hidden',kitchen);
+ calculate();
+});
+
+$('layout').addEventListener('change',()=>{
+ const corner=$('layout').value==='corner';
+ $('cornerWidthsWrap').classList.toggle('hidden',!corner);
+ $('wallBWrap').classList.toggle('hidden',!corner);
+ calculate();
+});
+
+document.querySelectorAll('.tabs button').forEach(b=>{
+ b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  view=b.dataset.view;
+  draw();
+ });
+});
+
+['decorColor','bodyColor','worktopColor'].forEach(id=>{
+ $(id).addEventListener('change',updateColorPreviews);
+});
+
+$('materialBrand').addEventListener('change',calculate);
+
 $('reset').addEventListener('click',()=>location.reload());
-$('csv').addEventListener('click',()=>{if(!parts.length)return alert('Prvo izračunajte materijal.');let rows=[['Redni broj','Naziv','Širina mm','Dužina mm','Količina','Kantiranje m/kom','Materijal'],...parts.map((p,i)=>[i+1,p.name,p.w,p.h,p.qty,(p.edges/1000).toFixed(3),p.material])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ENA_STOLAR_KROJNA_LISTA.csv';a.click();URL.revokeObjectURL(url)});
-$('layout').dispatchEvent(new Event('change'));calculate();
+
+$('csv').addEventListener('click',()=>{
+ if(!parts.length)return alert('Prvo izračunajte materijal.');
+
+ const rows=[
+  ['Redni broj','Naziv','Širina mm','Dužina mm','Količina','Oznaka kantiranja','Kantiranje m/kom','Materijal'],
+  ...parts.map((p,i)=>[
+   i+1,p.name,p.w,p.h,p.qty,p.edgeMark,
+   (p.edges/1000).toFixed(3),p.material
+  ])
+ ];
+
+ const csv='\uFEFF'+rows.map(r=>
+  r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')
+ ).join('\n');
+
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='ENA_STOLAR_KROJNA_LISTA.csv';
+ a.click();
+ URL.revokeObjectURL(url);
+});
+
+updateColorPreviews();
+$('layout').dispatchEvent(new Event('change'));
+calculate();
 </script>
-</body></html>
+</body>
+</html>
