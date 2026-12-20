@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ENA STOLAR – izrada namještaja po mjeri, kuhinja, ormara, stepeništa i enterijera. Kvalitetna stolarija i pouzdana izrada.">
+  <meta name="theme-color" content="#18251f">
+  <title>ENA STOLAR | Namještaj po mjeri</title>
+  <style>
+    :root {
+      --ink:#18251f; --green:#29483a; --gold:#c79b58; --cream:#f5f1e9;
+      --paper:#fffdf9; --muted:#6d756f; --line:#e6e0d5; --radius:18px;
+      --shadow:0 18px 55px rgba(24,37,31,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--ink);color:#e9e4d9;font-size:13px;padding:8px 0}
+    .topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,253,249,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:1.5px;font-size:20px}
+    .brand-mark{width:38px;height:38px;border:2px solid var(--gold);display:grid;place-items:center;border-radius:10px;color:var(--green);font-weight:900}
+    nav{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:650}
+    nav a:hover{color:var(--gold)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:999px;background:var(--green);color:white;font-weight:750;border:1px solid var(--green);transition:.2s}
+    .nav-cta:hover,.btn:hover{background:#1d352a;transform:translateY(-2px)}
+    .btn.gold{background:var(--gold);border-color:var(--gold);color:#1e241f}
+    .btn.outline{background:transparent;color:var(--green);border-color:#aeb9b0}
+    .menu{display:none;background:none;border:0;font-size:25px;color:var(--ink)}
+    .hero{background:linear-gradient(105deg,rgba(18,31,25,.92),rgba(18,31,25,.62)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85') center/cover;color:white;padding:110px 0 100px}
+    .eyebrow{color:var(--gold);font-size:12px;letter-spacing:2.4px;text-transform:uppercase;font-weight:800}
+    h1{font-size:clamp(42px,6vw,72px);line-height:1.05;max-width:760px;margin:18px 0}
+    .hero p{max-width:610px;color:#e3e7e1;font-size:18px;margin:0 0 30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero .outline{color:white;border-color:rgba(255,255,255,.55)}
+    .trust{display:flex;gap:30px;flex-wrap:wrap;margin-top:54px;color:#e5e8e3;font-size:13px}
+    .trust strong{display:block;color:white;font-size:21px}
+    section{padding:88px 0}
+    .section-head{max-width:680px;margin-bottom:38px}
+    .section-head h2{font-size:clamp(30px,4vw,43px);line-height:1.15;margin:10px 0 14px}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .photo{min-height:420px;border-radius:var(--radius);background:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:var(--shadow)}
+    .ticks{list-style:none;padding:0;margin:24px 0;display:grid;gap:12px}
+    .ticks li:before{content:"✓";color:var(--gold);font-weight:900;margin-right:12px}
+    .services{background:var(--cream)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:27px;box-shadow:0 8px 25px rgba(24,37,31,.04)}
+    .card .num{color:var(--gold);font-size:13px;font-weight:850;letter-spacing:1px}
+    .card h3{margin:12px 0 8px;font-size:21px}
+    .card p{margin:0;color:var(--muted);font-size:15px}
+    .calculator{background:var(--ink);color:white;padding:58px;border-radius:26px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .calculator h2{font-size:clamp(28px,4vw,40px);margin:8px 0}
+    .calculator p{color:#d0d8d1;max-width:620px;margin:0}
+    .gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+    .gallery div{border-radius:15px;background-size:cover;background-position:center}
+    .gallery div:first-child{grid-row:span 2;background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85')}
+    .gallery div:nth-child(2){background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85')}
+    .gallery div:nth-child(3){background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85')}
+    .gallery div:nth-child(4){background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85')}
+    .gallery div:nth-child(5){background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85')}
+    .reviews{background:var(--cream)}
+    .quote{font-size:17px;color:#3e4942}
+    .person{margin-top:20px;font-weight:800}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px}
+    .contact-info{background:var(--green);color:white;padding:35px;border-radius:var(--radius)}
+    .contact-info p{color:#e0e8e1}
+    .contact-line{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.17)}
+    form{display:grid;gap:13px}
+    input,textarea{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}
+    textarea{min-height:135px;resize:vertical}
+    footer{background:#111b16;color:#d5ddd6;padding:28px 0;font-size:13px}
+    footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:850px){nav{display:none;position:absolute;top:78px;left:0;right:0;background:var(--paper);padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.nav-cta{display:none}.about-grid,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.calculator{padding:35px;align-items:flex-start;flex-direction:column}.gallery{grid-template-rows:170px 170px}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.hero{padding:80px 0}.hero p{font-size:16px}.cards{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.gallery div:first-child{grid-row:auto;grid-column:span 2}.calculator{padding:27px}.trust{gap:18px}section{padding:65px 0}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Namještaj po mjeri • Kvalitetna izrada • Pažnja prema detaljima</span><span>Kontaktirajte nas za ponudu</span></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#pocetna"><span class="brand-mark">E</span><span>ENA STOLAR</span></a>
+      <button class="menu" aria-label="Otvori meni" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+      <nav>
+        <a href="#pocetna">Početna</a><a href="#onama">O nama</a><a href="#usluge">Usluge</a><a href="#galerija">Galerija</a><a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="nav-cta" href="#kontakt">Zatražite ponudu <span>→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="pocetna">
+      <div class="wrap">
+        <div class="eyebrow">Stolarija po vašoj mjeri</div>
+        <h1>Prostor koji izgleda baš onako kako ste zamislili.</h1>
+        <p>Izrađujemo namještaj po mjeri koji spaja funkcionalnost, kvalitetne materijale i pažljivo odabrane detalje. Od prve ideje do završne montaže.</p>
+        <div class="actions"><a class="btn gold" href="#kontakt">Zatražite besplatnu ponudu →</a><a class="btn outline" href="#galerija">Pogledajte radove</a></div>
+        <div class="trust"><div><strong>Po mjeri</strong>Prilagođeno vašem prostoru</div><div><strong>Precizno</strong>Pažnja prema detaljima</div><div><strong>Od ideje do montaže</strong>Jednostavna saradnja</div></div>
+      </div>
+    </section>
+
+    <section id="onama">
+      <div class="wrap about-grid">
+        <div class="photo" role="img" aria-label="Moderan enterijer s namještajem po mjeri"></div>
+        <div>
+          <div class="eyebrow">O nama</div>
+          <div class="section-head"><h2>Izrada u kojoj se vidi razlika.</h2><p>ENA STOLAR posvećena je izradi praktičnih i estetski usklađenih rješenja za dom i poslovni prostor. Svaki projekat počinje razgovorom, razumijevanjem vaših potreba i planiranjem detalja.</p></div>
+          <ul class="ticks"><li>Rješenja prilagođena dimenzijama i stilu prostora</li><li>Pažljiv odabir materijala i okova</li><li>Dogovor, izrada i završna montaža</li></ul>
+          <a class="btn" href="#kontakt">Razgovarajmo o vašem projektu →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="usluge">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Šta radimo</div><h2>Stolarska rješenja za svaki prostor.</h2><p>Od pojedinačnih komada do kompletnog opremanja enterijera – zajedno pronalazimo rješenje koje odgovara vašim željama i prostoru.</p></div>
+        <div class="cards">
+          <article class="card"><div class="num">01 / KUHINJE</div><h3>Kuhinje po mjeri</h3><p>Funkcionalan raspored, iskorišten svaki centimetar i izgled usklađen s vašim domom.</p></article>
+          <article class="card"><div class="num">02 / ORMARI</div><h3>Ugradbeni ormari</h3><p>Praktična rješenja za spavaće sobe, hodnike i prostore s posebnim dimenzijama.</p></article>
+          <article class="card"><div class="num">03 / DNEVNI BORAVAK</div><h3>TV komode i police</h3><p>Namještaj koji povezuje uredan izgled, prostor za odlaganje i svakodnevnu upotrebu.</p></article>
+          <article class="card"><div class="num">04 / POSLOVNI PROSTORI</div><h3>Kancelarijski namještaj</h3><p>Radni stolovi, ormari i oprema prilagođena načinu rada i prostoru.</p></article>
+          <article class="card"><div class="num">05 / ENTERIJER</div><h3>Opremanje enterijera</h3><p>Usklađena rješenja za više prostorija i kompletne enterijere.</p></article>
+          <article class="card"><div class="num">06 / PO DOGOVORU</div><h3>Ostali stolarski radovi</h3><p>Imate posebnu ideju ili nacrt? Javite nam se da razmotrimo mogućnosti izrade.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="calculator">
+          <div><div class="eyebrow">Alat za planiranje</div><h2>Treba vam obračun materijala?</h2><p>Otvorite naš alat za obračun materijala i pripremite osnovne podatke za vaš projekat.</p></div>
+          <a class="btn gold" href="OBRACUN_MATERIJALA.html">OBRAČUN MATERIJALA →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerija">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Inspiracija</div><h2>Ideje za vaš prostor.</h2><p>Galerija je pripremljena kao mjesto za fotografije vaših stvarnih projekata. Zamijenite početne fotografije vlastitim radovima prije objave.</p></div>
+        <div class="gallery" aria-label="Galerija primjera enterijera"><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Naš pristup</div><h2>Dobar rezultat počinje dobrim dogovorom.</h2><p>Jasna komunikacija, pažljivo planiranje i kvalitetna završna obrada važni su u svakom projektu.</p></div>
+        <div class="cards">
+          <article class="card"><div class="quote">„Želimo da svaki komad namještaja odgovara prostoru i načinu na koji ga koristite.“</div><div class="person">Prilagođeno vašim potrebama</div></article>
+          <article class="card"><div class="quote">„Detalji, mjere i odabir materijala planiraju se prije početka izrade.“</div><div class="person">Pažnja u svakom koraku</div></article>
+          <article class="card"><div class="quote">„Od prve konsultacije do montaže, cilj je jednostavna i pouzdana saradnja.“</div><div class="person">Dogovor od početka do kraja</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Kontakt</div><h2>Recite nam šta želite izraditi.</h2><p>Pošaljite osnovne informacije o projektu. Javit ćemo vam se kako bismo dogovorili naredne korake.</p></div>
+        <div class="contact-grid">
+          <div class="contact-info"><h3>ENA STOLAR</h3><p>Namještaj po mjeri i stolarska rješenja prilagođena vašem prostoru.</p><div class="contact-line">Telefon: <strong>Dodajte broj telefona</strong></div><div class="contact-line">E-mail: <strong>Dodajte e-mail adresu</strong></div><div class="contact-line">Lokacija: <strong>Dodajte grad / adresu</strong></div></div>
+          <form action="mailto:info@enastolar.store" method="post" enctype="text/plain">
+            <input name="ime" placeholder="Vaše ime" required>
+            <input name="email" type="email" placeholder="Vaša e-mail adresa" required>
+            <input name="telefon" placeholder="Telefon (opcionalno)">
+            <textarea name="poruka" placeholder="Opišite šta vam je potrebno..." required></textarea>
+            <button class="btn" type="submit">Pošaljite upit →</button>
+            <small style="color:#6d756f">Napomena: prije objave zamijenite kontakt podatke svojim stvarnim podacima.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> ENA STOLAR. Sva prava zadržana.</span><span>Namještaj po mjeri • Kvalitet • Preciznost</span></div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));</script>
+</body>
+</html>
